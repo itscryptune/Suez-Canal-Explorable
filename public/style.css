@@ -137,6 +137,17 @@ button:focus-visible {
   line-height: 1.5;
 }
 
+.result {
+  color: var(--blue);
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 12px 0 0;
+}
+
+.result.center {
+  text-align: center;
+}
+
 .center {
   text-align: center;
 }

@@ -30,8 +30,41 @@ function chooseRoute(useSuez) {
 get("around").addEventListener("click", () => chooseRoute(false));
 get("shortcut").addEventListener("click", () => chooseRoute(true));
 
+const canalDuration = 3650;
+let sailTimer;
+let sailing = false;
+let sailReplay = 0;
+
+function resetCanal() {
+  clearTimeout(sailTimer);
+  sailing = false;
+  setImage("canal", "canal-start.png");
+  get("sail").disabled = false;
+  get("sail").textContent = "Sail through the canal";
+  get("sailText").textContent = "The ship is waiting at Suez.";
+}
+
+function sailThroughCanal() {
+  sailing = true;
+  get("sail").disabled = true;
+  get("sailText").textContent = "Heading through the canal…";
+  setImage("canal", "canal-sailing.gif?play=" + ++sailReplay);
+
+  sailTimer = setTimeout(() => {
+    sailing = false;
+    setImage("canal", "canal-end.png");
+    get("sail").disabled = false;
+    get("sail").textContent = "Sail again";
+    get("sailText").textContent = "We are in the Mediterranean!";
+  }, canalDuration);
+}
+
+get("sail").addEventListener("click", sailThroughCanal);
+
 function showPage(index) {
   if (index < 0 || index >= pages.length) return;
+
+  if (pages[pageIndex].id === "canalPage" && sailing) resetCanal();
 
   pageIndex = index;
 
@@ -53,6 +86,7 @@ function showPage(index) {
 
 function resetProject() {
   chooseRoute(false);
+  resetCanal();
 }
 
 backButton.addEventListener("click", () => showPage(pageIndex - 1));

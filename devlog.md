@@ -7,3 +7,5 @@
 
 
 > I added the two maps i drew and buttons to switch between them. I used the sailing distances in nautical miles and converted them to kilometres for the result. (Asked the Ai for this information and reference from the source website). I also added the Back and Next buttons.
+
+> I added the close of the canal drawing and a button to sail through it. The `gif` plays once and then changes to the final picture. I made sure it can be played again. 
