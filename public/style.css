@@ -1,0 +1,103 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --paper: #fffefa;
+  --ink: #2b2b2a;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.65 Arial, Helvetica, sans-serif;
+}
+
+main {
+  max-width: 1040px;
+  margin: auto;
+  padding: 34px 28px 20px;
+}
+
+h1 {
+  font: normal clamp(30px, 4vw, 43px)/1.22 "Segoe Print", "Comic Sans MS", Caveat, cursive;
+  margin: 0 0 23px;
+}
+
+p {
+  margin: 0 0 15px;
+}
+
+.page {
+  min-height: min(590px, calc(100dvh - 140px));
+}
+
+.intro {
+  max-width: 690px;
+  text-align: center;
+  margin: auto;
+  padding-top: 32px;
+}
+
+.intro h1 {
+  font-size: clamp(38px, 6vw, 57px);
+  margin-bottom: 17px;
+}
+
+.intro p {
+  max-width: 530px;
+  margin: 0 auto 15px;
+}
+
+.intro img {
+  display: block;
+  width: min(445px, 100%);
+  max-height: 245px;
+  object-fit: contain;
+  margin: 8px auto 17px;
+}
+
+@media (max-width: 730px) {
+  main {
+    padding: 24px 20px 20px;
+  }
+
+  .page {
+    min-height: 0;
+  }
+
+  .intro {
+    padding-top: 15px;
+  }
+
+  h1 {
+    margin-bottom: 18px;
+  }
+
+  .intro img {
+    max-height: 200px;
+  }
+}
+
+@media (max-height: 800px) and (min-width: 731px) {
+  main {
+    padding-top: 22px;
+  }
+
+  h1 {
+    margin-bottom: 18px;
+  }
+
+  .intro {
+    padding-top: 10px;
+  }
+
+  .intro img {
+    max-height: 225px;
+  }
+
+  .page {
+    min-height: calc(100dvh - 120px);
+  }
+}
