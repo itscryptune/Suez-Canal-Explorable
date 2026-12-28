@@ -5,6 +5,9 @@
 :root {
   --paper: #fffefa;
   --ink: #2b2b2a;
+  --blue: #276c98;
+  --line: #deddd5;
+  --muted: #686861;
 }
 
 body {
@@ -20,9 +23,13 @@ main {
   padding: 34px 28px 20px;
 }
 
-h1 {
+h1, h2 {
   font: normal clamp(30px, 4vw, 43px)/1.22 "Segoe Print", "Comic Sans MS", Caveat, cursive;
   margin: 0 0 23px;
+}
+
+h1:focus, h2:focus {
+  outline: none;
 }
 
 p {
@@ -31,6 +38,17 @@ p {
 
 .page {
   min-height: min(590px, calc(100dvh - 140px));
+}
+
+.page[hidden], [hidden] {
+  display: none !important;
+}
+
+.lesson {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.28fr);
+  align-items: start;
+  gap: 34px;
 }
 
 .intro {
@@ -58,6 +76,166 @@ p {
   margin: 8px auto 17px;
 }
 
+figure {
+  margin: 0;
+  min-width: 0;
+}
+
+figure > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 360px;
+  object-fit: contain;
+}
+
+.controls {
+  margin-top: 10px;
+  font-size: 16px;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+button {
+  font: inherit;
+  background: transparent;
+  color: var(--blue);
+  border: 1px solid var(--blue);
+  padding: 7px 13px;
+  border-radius: 3px;
+  cursor: pointer;
+  line-height: 1.4;
+}
+
+button:hover {
+  background: #edf5f7;
+}
+
+button[aria-pressed="true"] {
+  background: #e2eef3;
+  color: #174c6a;
+}
+
+button:disabled {
+  opacity: .38;
+  cursor: default;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.center {
+  text-align: center;
+}
+
+.fact {
+  border-left: 2px solid #b6ced9;
+  padding: 1px 0 1px 13px;
+  margin: 19px 0;
+}
+
+.fact p {
+  margin: 0;
+}
+
+.fact strong {
+  font-size: 22px;
+  font-weight: normal;
+  color: var(--blue);
+}
+
+.numbers {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-block: 1px solid var(--line);
+  margin: 12px 0;
+  padding: 10px 0;
+  font-size: 14px;
+}
+
+.numbers > div {
+  flex: 1;
+}
+
+.numbers strong {
+  display: block;
+  font-size: 24px;
+  line-height: 1.2;
+  font-weight: normal;
+  color: var(--blue);
+}
+
+.numbers > div + div {
+  padding-left: 15px;
+  border-left: 1px solid var(--line);
+}
+
+.route-numbers {
+  max-width: 440px;
+  margin-inline: auto;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  margin-top: 18px;
+}
+
+nav button {
+  min-width: 86px;
+}
+
+#next {
+  background: var(--blue);
+  color: white;
+}
+
+#next:hover {
+  background: #215c82;
+}
+
+#count {
+  font-size: 14px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.progress-track {
+  width: 72px;
+  height: 3px;
+  background: var(--line);
+}
+
+.progress-track span {
+  height: 100%;
+  background: var(--blue);
+  display: block;
+}
+
 @media (max-width: 730px) {
   main {
     padding: 24px 20px 20px;
@@ -71,12 +249,31 @@ p {
     padding-top: 15px;
   }
 
-  h1 {
+  h1, h2 {
     margin-bottom: 18px;
   }
 
   .intro img {
     max-height: 200px;
+  }
+
+  .lesson {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  figure {
+    width: 100%;
+    max-width: 550px;
+    margin: auto;
+  }
+
+  figure > img {
+    max-height: none;
+  }
+
+  .progress-track {
+    display: none;
   }
 }
 
@@ -85,7 +282,7 @@ p {
     padding-top: 22px;
   }
 
-  h1 {
+  h1, h2 {
     margin-bottom: 18px;
   }
 
@@ -99,5 +296,9 @@ p {
 
   .page {
     min-height: calc(100dvh - 120px);
+  }
+
+  figure > img {
+    max-height: 310px;
   }
 }
