@@ -232,6 +232,46 @@ input[type=range] {
   justify-content: flex-start;
 }
 
+.formula {
+  font-size: 15px;
+  background: #f4f2ea;
+  padding: 10px 12px;
+  margin: 15px 0;
+}
+
+.race-row {
+  position: relative;
+}
+
+.race-row img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.race-days {
+  position: absolute;
+  right: 2.4%;
+  font-size: clamp(13px, 1.65vw, 18px);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+#aroundDays {
+  top: 4%;
+}
+
+#canalDays {
+  top: 53%;
+}
+
+.race-clock {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-size: 16px;
+  margin: 0 0 9px;
+}
+
 nav {
   display: flex;
   align-items: center;

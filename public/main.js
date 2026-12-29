@@ -103,10 +103,76 @@ get("newCanal").addEventListener("click", () => {
 
 draftInput.addEventListener("input", updateDraft);
 
+const speed = get("speed");
+const raceDuration = 5050;
+let raceTimer;
+let racing = false;
+let raceReplay = 0;
+
+function travelDays(miles) {
+  return miles / Number(speed.value) / 24;
+}
+
+function timeSaved() {
+  return travelDays(aroundMiles) - travelDays(suezMiles);
+}
+
+function resetRace() {
+  clearInterval(raceTimer);
+  racing = false;
+  setImage("race", "race-start.png");
+  get("speedValue").textContent = speed.value + " knots";
+  get("aroundDays").textContent = travelDays(aroundMiles).toFixed(1) + " days";
+  get("canalDays").textContent = travelDays(suezMiles).toFixed(1) + " days";
+  get("clock").textContent = "Day 0";
+  get("raceButton").disabled = false;
+  get("raceButton").textContent = "Start the race";
+  get("raceText").textContent = "Using Suez saves about " + timeSaved().toFixed(1) + " days.";
+}
+
+function startRace() {
+  resetRace();
+  racing = true;
+  get("raceButton").disabled = true;
+  get("raceText").textContent = "Both ships have left Singapore.";
+  setImage("race", "race-sailing.gif?play=" + ++raceReplay);
+
+  const start = performance.now();
+  const aroundDays = travelDays(aroundMiles);
+  const canalDays = travelDays(suezMiles);
+
+  raceTimer = setInterval(() => {
+    const progress = Math.min((performance.now() - start) / raceDuration, 1);
+    const day = aroundDays * progress;
+
+    get("clock").textContent = "Day " + day.toFixed(1);
+
+    if (day >= canalDays) {
+      get("raceText").textContent = "The Suez ship is in Rotterdam. The other is still sailing.";
+    }
+
+    if (progress === 1) {
+      clearInterval(raceTimer);
+      racing = false;
+      setImage("race", "race-end.png");
+      get("raceText").textContent = "The Suez ship arrived " + timeSaved().toFixed(1) + " days earlier.";
+      get("raceButton").disabled = false;
+      get("raceButton").textContent = "Race again";
+    }
+  }, 40);
+}
+
+get("raceButton").addEventListener("click", startRace);
+
+speed.addEventListener("input", () => {
+  resetRace();
+});
+
 function showPage(index) {
   if (index < 0 || index >= pages.length) return;
 
   if (pages[pageIndex].id === "canalPage" && sailing) resetCanal();
+  if (pages[pageIndex].id === "racePage" && racing) resetRace();
 
   pageIndex = index;
 
@@ -132,6 +198,8 @@ function resetProject() {
   modernCanal = true;
   draftInput.value = 14;
   updateDraft();
+  speed.value = 15;
+  resetRace();
 }
 
 backButton.addEventListener("click", () => showPage(pageIndex - 1));

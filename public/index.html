@@ -82,9 +82,35 @@
     </div>
   </section>
 
+  <section class="page" id="racePage" hidden>
+    <h2>Would it really save that much time?</h2>
+    <div class="lesson">
+      <div>
+        <p>Let's send two identical ships from Singapore. One will use the canal and the other will go around Africa.</p>
+        <p>Ships measure speed in knots. A ship moving at 15 knots travels 15 nautical miles in an hour.</p>
+        <div class="formula">Time in days = distance (nautical miles) ÷ speed (knots) ÷ 24</div>
+        <p>Set their speed and start the race. Notice that faster ships save fewer <em>days</em>, even though the distance saved stays the same.</p>
+        <p class="note">We assume constant sailing speed on both routes. Real journey include different speeds, weather and waiting time etc.</p>
+      </div>
+      <figure>
+        <div class="race-row">
+          <img src="assets/race-start.png" id="race" width="1000" height="500" alt="Two hand-drawn ship race tracks showing the distances of each route.">
+          <span class="race-days" id="aroundDays"></span><span class="race-days" id="canalDays"></span>
+        </div>
+        <p class="race-clock" id="clock">Day 0</p>
+        <div class="controls">
+          <label for="speed">Speed of both ships <output id="speedValue">15 knots</output></label>
+          <input id="speed" type="range" min="10" max="25" step="1" value="15">
+          <div class="buttons"><button id="raceButton">Start the race</button></div>
+          <p class="result center" id="raceText" aria-live="polite"></p>
+        </div>
+      </figure>
+    </div>
+  </section>
+
   <nav aria-label="Pages">
     <button id="back" disabled>← Back</button>
-    <div class="progress"><span id="count">1 / 4</span><div class="progress-track" aria-hidden="true"><span id="progress" style="width:25%"></span></div></div>
+    <div class="progress"><span id="count">1 / 5</span><div class="progress-track" aria-hidden="true"><span id="progress" style="width:20%"></span></div></div>
     <button id="next">Next →</button>
   </nav>
 </main>

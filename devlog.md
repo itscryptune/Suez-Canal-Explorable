@@ -12,3 +12,4 @@
 
 > I added a drawings to show what draft means. The ship moves down as cargo is added. The year buttons change the canal depth and the limit, so the same ship may fit in one year but not the other. I was getting issues with typing text over there and it was looking bad as was not matching the other drawing that i wrote in so i wrote myself and displaying the images there. Used AI assitance to fix the issue of the images getting overlapping.
 
+> I added the race between the two routes. The speed slider calculates the sailing time for both ships, and the GIF gives a visual comparison. Changing the speed also resets the race. Used AI assistance for the calculation and variable speed.
