@@ -48,7 +48,7 @@
         <p>Yes. The Suez Canal is a sea-level canal. The two seas are roughly at the same level, so there's no need for locks to lift ships up or lower them down.</p>
         <p>Our ship enters from the Gulf of Suez, goes through the Great Bitter Lake, passes Ismailia and comes out at Port Said.</p>
         <p>The canal was opened in 1869. A crossing today usually takes 12 to 16 hours, because ships have to travel carefully and keep their distance from one another.</p>
-        <p>Send the ship!!!.</p>
+        <p>Send the ship!!!</p>
       </div>
       <figure>
         <img src="assets/canal-start.png" id="canal" width="1000" height="660" alt="A handwritten map of the canal, from the Red Sea to the Mediterranean.">
@@ -58,12 +58,37 @@
     </div>
   </section>
 
+  <section class="page" id="draftPage" hidden>
+    <h2>What if the ship is too heavy?</h2>
+    <div class="lesson">
+      <div>
+        <p>A ship floats lower in the water as more cargo is loaded onto it. The distance from the waterline to the bottom of the ship is called its <b>draft</b>.</p>
+        <p>When the canal opened in 1869, it was about 8 m deep. It has since been dug much deeper and wider so larger ships can use it.</p>
+        <p>Choose the canal from 1869 or 2015, then load the ship. Can it cross?</p>
+        <p class="note">The canal's published maximum draft was about 6.7 m in 1869 and 20.1 m in 2015. Large ships also need room underneath them and must meet other limits.</p>
+      </div>
+      <figure class="ship-fit">
+        <canvas id="draftDrawing" width="640" height="360" role="img" aria-label="A cross section of a loaded ship floating in the canal"></canvas>
+        <div class="buttons controls" role="group" aria-label="Canal year">
+          <button id="oldCanal" aria-pressed="false">1869</button>
+          <button id="newCanal" aria-pressed="true">2015</button>
+        </div>
+        <div class="controls">
+          <label for="draft">Load the ship (draft) <output id="draftValue">14 m</output></label>
+          <input id="draft" type="range" min="4" max="23" value="14" step="1">
+          <p id="draftText" class="result" aria-live="polite"></p>
+        </div>
+      </figure>
+    </div>
+  </section>
+
   <nav aria-label="Pages">
     <button id="back" disabled>← Back</button>
-    <div class="progress"><span id="count">1 / 3</span><div class="progress-track" aria-hidden="true"><span id="progress" style="width:33.3333%"></span></div></div>
+    <div class="progress"><span id="count">1 / 4</span><div class="progress-track" aria-hidden="true"><span id="progress" style="width:25%"></span></div></div>
     <button id="next">Next →</button>
   </nav>
 </main>
+<script src="draw.js"></script>
 <script src="main.js"></script>
 </body>
 </html>

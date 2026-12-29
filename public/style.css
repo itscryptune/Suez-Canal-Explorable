@@ -8,6 +8,7 @@
   --blue: #276c98;
   --line: #deddd5;
   --muted: #686861;
+  --red: #9e5448;
 }
 
 body {
@@ -89,6 +90,12 @@ figure > img {
   object-fit: contain;
 }
 
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .controls {
   margin-top: 10px;
   font-size: 16px;
@@ -126,9 +133,30 @@ button:disabled {
   cursor: default;
 }
 
-button:focus-visible {
+button:focus-visible, input:focus-visible {
   outline: 2px solid var(--blue);
   outline-offset: 3px;
+}
+
+label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 15px;
+}
+
+output {
+  color: var(--blue);
+  font-variant-numeric: tabular-nums;
+}
+
+input[type=range] {
+  display: block;
+  width: 100%;
+  accent-color: var(--blue);
+  margin: 11px 0 13px;
+  cursor: pointer;
 }
 
 .note {
@@ -198,6 +226,10 @@ button:focus-visible {
 .route-numbers {
   max-width: 440px;
   margin-inline: auto;
+}
+
+.ship-fit .buttons {
+  justify-content: flex-start;
 }
 
 nav {

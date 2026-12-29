@@ -9,3 +9,6 @@
 > I added the two maps i drew and buttons to switch between them. I used the sailing distances in nautical miles and converted them to kilometres for the result. (Asked the Ai for this information and reference from the source website). I also added the Back and Next buttons.
 
 > I added the close of the canal drawing and a button to sail through it. The `gif` plays once and then changes to the final picture. I made sure it can be played again. 
+
+> I added a drawings to show what draft means. The ship moves down as cargo is added. The year buttons change the canal depth and the limit, so the same ship may fit in one year but not the other. I was getting issues with typing text over there and it was looking bad as was not matching the other drawing that i wrote in so i wrote myself and displaying the images there. Used AI assitance to fix the issue of the images getting overlapping.
+

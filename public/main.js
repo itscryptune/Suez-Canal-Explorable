@@ -61,6 +61,48 @@ function sailThroughCanal() {
 
 get("sail").addEventListener("click", sailThroughCanal);
 
+const draftInput = get("draft");
+let modernCanal = true;
+
+function updateDraft() {
+  const draft = Number(draftInput.value);
+  const depth = modernCanal ? 24 : 8;
+  const limit = modernCanal ? 20.1 : 6.7;
+  const safe = draft <= limit;
+
+  drawDraft(draft, depth, safe);
+  get("oldCanal").setAttribute("aria-pressed", !modernCanal);
+  get("newCanal").setAttribute("aria-pressed", modernCanal);
+  get("draftValue").textContent = draft + " m";
+
+  let message;
+
+  if (safe) {
+    message = "Its draft is within the " + limit + " m published limit. It has " +
+      (depth - draft) + " m of water beneath it in this diagram.";
+  } else if (draft >= depth) {
+    message = "The ship would touch or go through the canal bed. It cannot pass.";
+  } else {
+    message = "The ship fits inside the water, but its draft is more than the " +
+      limit + " m permitted maximum.";
+  }
+
+  get("draftText").textContent = message;
+  get("draftText").style.color = safe ? "var(--blue)" : "var(--red)";
+}
+
+get("oldCanal").addEventListener("click", () => {
+  modernCanal = false;
+  updateDraft();
+});
+
+get("newCanal").addEventListener("click", () => {
+  modernCanal = true;
+  updateDraft();
+});
+
+draftInput.addEventListener("input", updateDraft);
+
 function showPage(index) {
   if (index < 0 || index >= pages.length) return;
 
@@ -87,6 +129,9 @@ function showPage(index) {
 function resetProject() {
   chooseRoute(false);
   resetCanal();
+  modernCanal = true;
+  draftInput.value = 14;
+  updateDraft();
 }
 
 backButton.addEventListener("click", () => showPage(pageIndex - 1));
@@ -101,3 +146,12 @@ nextButton.addEventListener("click", () => {
 });
 
 resetProject();
+
+loadPictures([
+  "draft-1869.png", "draft-2015.png", "ship-bow.png", "cargo-row.png",
+  "ink/draft/draft.png", "ink/numbers/0.png", "ink/numbers/1.png", "ink/numbers/2.png",
+  "ink/numbers/3.png", "ink/numbers/4.png", "ink/numbers/5.png", "ink/numbers/6.png",
+  "ink/numbers/7.png", "ink/numbers/8.png", "ink/numbers/9.png", "ink/numbers/m.png"
+]).then(() => {
+  updateDraft();
+});
